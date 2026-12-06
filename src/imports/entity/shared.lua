@@ -3,10 +3,10 @@ local lib = require "src.imports._lib.shared"
 local native = {
     create_thread_now = Citizen.CreateThreadNow,
     citizen_await = Citizen.Await,
-    create_vehicle_server_setter = CreateVehicleServerSetter,
     create_vehicle = CreateVehicle,
     create_ped = CreatePed,
     create_object_no_offset = CreateObjectNoOffset,
+    set_random_outfit_variation = SetRandomOutfitVariation,
     set_entity_coords = SetEntityCoords,
     set_entity_rotation = SetEntityRotation,
     does_entity_exist = DoesEntityExist,
@@ -20,15 +20,14 @@ local entity_types = {
 }
 
 local create_vehicle = function(model, position, rotation, is_networked)
-    local entity
+    return native.create_vehicle(model, position.x, position.y, position.z, rotation.z + 0.0, is_networked, false, false, false)
+end
 
-    if (lib.is_server) then
-        entity = native.create_vehicle_server_setter(model, "automobile", position.x, position.y, position.z, 0.0)
-    else
-        entity = native.create_vehicle(model, position.x, position.y, position.z, 0.0, is_networked, false)
-    end
+local create_ped = function(model, position, rotation, is_networked)
+    local ped = native.create_ped(model, position.x, position.y, position.z, rotation.z + 0.0, is_networked, false, false, false)
+    native.set_random_outfit_variation(ped, true)
 
-    return entity
+    return ped
 end
 
 local entity = {}
@@ -46,6 +45,7 @@ function entity.new(model, position, rotation, entity_type, is_network)
     lib.validate.type.assert(position, "vector3", "vector4", "table")
     lib.validate.type.assert(rotation, "vector3", "vector4", "table")
     lib.validate.type.assert(is_network, "boolean", "nil")
+    assert(lib.is_client or entity_type ~= entity_types.ped, "cslib.entity.ped is not supported on the RedM server, create it on the client")
 
     if (lib.is_server) then
         is_network = true
@@ -70,9 +70,9 @@ function entity.new(model, position, rotation, entity_type, is_network)
         if (entity_type == entity_types.vehicle) then
             self.handle = create_vehicle(self.model, position, rotation, self.is_networked)
         elseif (entity_type == entity_types.ped) then
-            self.handle = native.create_ped(4, self.model, position.x, position.y, position.z, rotation.z, self.is_networked, false)
+            self.handle = create_ped(self.model, position, rotation, self.is_networked)
         elseif (entity_type == entity_types.object) then
-            self.handle = native.create_object_no_offset(self.model, position.x, position.y, position.z, self.is_networked, false, false)
+            self.handle = native.create_object_no_offset(self.model, position.x, position.y, position.z, self.is_networked, false, false, false)
         end
         entity.__instances[self.handle] = self
 

@@ -7,25 +7,24 @@ local class = require "src.imports.class.shared"
 
 local numdeci = function(value) return value + 0.0 end
 
+local MARKER_CYLINDER <const> = 0x94FDAE17
+local MARKER_SPHERE <const> = 0x50638AB9
+
 local function draw_text_3d_dbg(text, point)
-    local on_screen, x, y = World3dToScreen2d(point.x, point.y, point.z)
+    local on_screen, x, y = GetScreenCoordFromWorldCoord(point.x, point.y, point.z)
     if not (on_screen) then return end
 
     SetTextScale(0.0, 0.25)
-    SetTextColour(255, 255, 255, 255)
+    SetTextColor(255, 255, 255, 255)
     SetTextDropshadow(0, 0, 0, 0, 255)
-    SetTextEdge(2, 0, 0, 0, 150)
-    SetTextOutline()
-    SetTextEntry("STRING")
-    AddTextComponentString(text)
-    DrawText(x, y)
+    DisplayText(CreateVarString(10, "LITERAL_STRING", text), x, y)
 end
 
 local function draw_origin_dbg(colshape)
     local origin = colshape.origin
     local position = GetEntityCoords(PlayerPedId(), false)
     local dist = #(origin.xyz - position)
-    DrawMarker(28, origin.x, origin.y, origin.z, 0, 0, 0, 0, 0, 0, 0.5, 0.5, 0.5, 255, 0, 0, 255, false, false, 2, false, nil, nil, false)
+    DrawMarker(MARKER_SPHERE, origin.x, origin.y, origin.z, 0, 0, 0, 0, 0, 0, 0.5, 0.5, 0.5, 255, 0, 0, 255, false, false, 2, false, nil, nil, false)
     draw_text_3d_dbg(("%.4f"):format(dist), origin)
 end
 
@@ -74,4 +73,6 @@ return {
     colshape_classwarp = colshape_classwarp,
     draw_origin_dbg = draw_origin_dbg,
     numdeci = numdeci,
+    MARKER_CYLINDER = MARKER_CYLINDER,
+    MARKER_SPHERE = MARKER_SPHERE,
 }

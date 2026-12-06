@@ -32,7 +32,7 @@ function colshape_circle:draw(r, g, b, a)
 
     local pos = self.position
     local rad = self.radius
-    DrawMarker(1, pos.x, pos.y, -10000.0, 0, 0, 0, 0, 0, 0, rad * 2.0, rad * 2.0, 20000.0, r, g, b, a, false, false, 2, false, nil, nil, false)
+    DrawMarker(common.MARKER_CYLINDER, pos.x, pos.y, -10000.0, 0, 0, 0, 0, 0, 0, rad * 2.0, rad * 2.0, 20000.0, r, g, b, a, false, false, 2, false, nil, nil, false)
 end
 
 function colshape_circle:draw_debug()

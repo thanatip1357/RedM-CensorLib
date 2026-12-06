@@ -15,7 +15,7 @@ function colshape_sphere:constructor(position, radius)
     local origin = vec(position.x, position.y, position.z)
 
     self.super:constructor("sphere", origin, position, radius)
-    self.radius = radius
+    self.radius = numdeci(radius)
     self.position = vec(position.x, position.y, position.z)
     self.origin = origin
 end
@@ -32,7 +32,7 @@ function colshape_sphere:draw(r, g, b, a)
     if (lib.is_server) then return end
 
     local f_radius = numdeci(self.radius)
-    DrawMarker(28, self.position.x, self.position.y, self.position.z, 0, 0, 0, 0, 0, 0, f_radius, f_radius, f_radius, r, g, b, a, false, false, 0, false, nil, nil, false)
+    DrawMarker(common.MARKER_SPHERE, self.position.x, self.position.y, self.position.z, 0, 0, 0, 0, 0, 0, f_radius, f_radius, f_radius, r, g, b, a, false, false, 0, false, nil, nil, false)
 end
 
 function colshape_sphere:draw_debug()

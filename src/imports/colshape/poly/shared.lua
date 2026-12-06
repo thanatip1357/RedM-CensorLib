@@ -72,7 +72,7 @@ function colshape_poly:draw(r, g, b, a, draw_lines)
     local z_offset = top_z - min_z
 
     local f_radius = numdeci(self.radius)
-    DrawMarker(28, self.origin.x, self.origin.y, self.origin.z, 0, 0, 0, 0, 0, 0, f_radius, f_radius, f_radius, r, g, b, a, false, false, 0, false, nil, nil, false)
+    DrawMarker(common.MARKER_SPHERE, self.origin.x, self.origin.y, self.origin.z, 0, 0, 0, 0, 0, 0, f_radius, f_radius, f_radius, r, g, b, a, false, false, 0, false, nil, nil, false)
 
     for i = 1, #points do
         local current_point = points[i]

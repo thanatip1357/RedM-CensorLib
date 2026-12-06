@@ -1,32 +1,17 @@
 local lib = require "src.imports._lib.shared"
 local states <const> = require "src.resource.cache.client"
 
-local GTA_SYNC_ENTITY_TYPES <const> = {
-    AUTOMOBILE = 0,
-    BIKE = 1,
-    BOAT = 2,
-    DOOR = 3,
-    HELI = 4,
-    OBJECT = 5,
-    PED = 6,
-    PICKUP = 7,
-    PICKUP_PLACEMENT = 8,
-    PLANE = 9,
-    SUBMARINE = 10,
-    PLAYER = 11,
-    TRAILER = 12,
-    TRAIN = 13,
-}
+local RDR3_SYNC_ENTITY_TYPE_PLAYER <const> = 12
+local RDR3_SYNC_ENTITY_TYPE_LAST <const> = 29
 
 local id_to_handle = {}
 local handle_to_id = {}
 local inside_zone = {}
 
 local function set_colshape_only_player(handle)
-    for key, value in pairs(GTA_SYNC_ENTITY_TYPES) do
-        SetColshapeEntityType(handle, value, false)
+    for entity_type = 0, RDR3_SYNC_ENTITY_TYPE_LAST do
+        SetColshapeEntityType(handle, entity_type, entity_type == RDR3_SYNC_ENTITY_TYPE_PLAYER)
     end
-    SetColshapeEntityType(handle, GTA_SYNC_ENTITY_TYPES.PLAYER, true)
 end
 
 cslib.on("onColshapeEnter", function(entity, handle)

@@ -19,7 +19,6 @@ local round = lib.math.round
 local PlayerPedId = PlayerPedId
 local IsEntityDead = IsEntityDead
 local GetEntityHealth = GetEntityHealth
-local GetPedArmour = GetPedArmour
 local GetCurrentPedWeapon = GetCurrentPedWeapon
 local GetVehiclePedIsIn = GetVehiclePedIsIn
 local DoesEntityExist = DoesEntityExist
@@ -30,6 +29,10 @@ local IsPedRagdoll = IsPedRagdoll
 local IsPedSwimming = IsPedSwimming
 local IsPedClimbing = IsPedClimbing
 local IsPedJumping = IsPedJumping
+local IsPedOnMount = IsPedOnMount
+local GetMount = GetMount
+
+local WEAPON_UNARMED <const> = 0xA2719263
 
 local states = {}
 
@@ -56,11 +59,13 @@ local function do_poll()
 
     find_or_create_state("dead"):set(is_true(IsEntityDead(ped)))
     find_or_create_state("health"):set(GetEntityHealth(ped))
-    find_or_create_state("armour"):set(GetPedArmour(ped))
 
     local has_weapon, weapon_hash = GetCurrentPedWeapon(ped, true)
-    find_or_create_state("armed"):set(is_true(has_weapon)) -- Lua can return 1 or true depending on game build
-    find_or_create_state("weapon"):set(is_true(has_weapon) and weapon_hash or false)
+    local armed = is_true(has_weapon) and weapon_hash ~= 0 and (weapon_hash & 0xFFFFFFFF) ~= WEAPON_UNARMED -- Lua can return 1 or true depending on game build
+    find_or_create_state("armed"):set(armed)
+    find_or_create_state("weapon"):set(armed and weapon_hash or false)
+
+    find_or_create_state("mount"):set(is_true(IsPedOnMount(ped)) and GetMount(ped) or false)
 
     local veh = GetVehiclePedIsIn(ped, false)
     local inveh = DoesEntityExist(veh)
@@ -92,8 +97,7 @@ local function do_poll()
     find_or_create_state("jumping"):set(is_true(IsPedJumping(ped)))
     find_or_create_state("stamina"):set(round(GetPlayerStamina(player_id), 2))
     find_or_create_state("underwater"):set(is_true(IsPedSwimmingUnderWater(ped)))
-    find_or_create_state("underwater_time"):set(round(GetPlayerUnderwaterTimeRemaining(player_id), 2))
-    find_or_create_state("is_talking"):set(is_true(NetworkIsPlayerTalking(player_id)))
+    find_or_create_state("is_talking"):set(is_true(MumbleIsPlayerTalking(player_id)))
 end
 
 do_poll()

@@ -13,9 +13,9 @@ local native = {
     request_model = RequestModel,
     set_model_as_no_longer_needed = SetModelAsNoLongerNeeded,
     -- anim_set
-    has_anim_set_loaded = HasAnimSetLoaded,
-    remove_anim_set = RemoveAnimSet,
-    request_anim_set = RequestAnimSet,
+    has_anim_set_loaded = HasClipSetLoaded,
+    remove_anim_set = RemoveClipSet,
+    request_anim_set = RequestClipSet,
     -- streamed_texture_dict
     has_streamed_texture_dict_loaded = HasStreamedTextureDictLoaded,
     request_streamed_texture_dict = RequestStreamedTextureDict,
@@ -24,13 +24,14 @@ local native = {
     has_named_ptfx_asset_loaded = HasNamedPtfxAssetLoaded,
     request_named_ptfx_asset = RequestNamedPtfxAsset,
     remove_named_ptfx_asset = RemoveNamedPtfxAsset,
-    -- scaleform
-    has_scaleform_movie_loaded = HasScaleformMovieLoaded,
-    request_scaleform_movie = RequestScaleformMovie,
-    set_scaleform_movie_as_no_longer_needed = SetScaleformMovieAsNoLongerNeeded,
     -- weapon_asset
-    has_weapon_asset_loaded = HasWeaponAssetLoaded,
-    request_weapon_asset = RequestWeaponAsset,
+    has_weapon_asset_loaded = function(weapon_hash)
+        local loaded = HasWeaponAssetLoaded(weapon_hash)
+        return loaded == true or loaded == 1
+    end,
+    request_weapon_asset = function(weapon_hash)
+        RequestWeaponAsset(weapon_hash, 31, false)
+    end,
     remove_weapon_asset = RemoveWeaponAsset,
 }
 
@@ -102,12 +103,6 @@ local function request_named_ptfx_asset(in_named_ptfx_asset)
     return request_streaming(native.has_named_ptfx_asset_loaded, native.request_named_ptfx_asset, in_named_ptfx_asset)
 end
 
-local function request_scaleform_movie(in_scaleform)
-    lib.validate.type.assert(in_scaleform, "string")
-
-    return request_streaming(native.has_scaleform_movie_loaded, native.request_scaleform_movie, in_scaleform)
-end
-
 local function request_weapon_asset(in_weapon)
     lib.validate.type.assert(in_weapon, "number")
 
@@ -120,6 +115,5 @@ return {
     anim_set = wrapper(request_anim_set, native.remove_anim_set, native.has_anim_set_loaded),
     streamed_texture_dict = wrapper(request_streamed_texture_dict, native.set_streamed_texture_dict_as_no_longer_needed, native.has_streamed_texture_dict_loaded),
     named_ptfx_asset = wrapper(request_named_ptfx_asset, native.remove_named_ptfx_asset, native.has_named_ptfx_asset_loaded),
-    scaleform_movie = wrapper(request_scaleform_movie, native.set_scaleform_movie_as_no_longer_needed, native.has_scaleform_movie_loaded),
     weapon_asset = wrapper(request_weapon_asset, native.remove_weapon_asset, native.has_weapon_asset_loaded),
 }
