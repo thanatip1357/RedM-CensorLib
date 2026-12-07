@@ -4,10 +4,6 @@ lua54 "yes"
 game "rdr3"
 rdr3_warning "I acknowledge that this is a prerelease build of RedM, and I am aware my resources *will* become incompatible once RedM ships."
 
-dependencies {
-    "require", -- https://github.com/overextended/cfxlua-require
-}
-
 --[[ Scripts. ]]
 shared_script "init.lua"
 client_script "src/resource/startup-client.lua"
@@ -16,6 +12,7 @@ server_script "src/resource/startup-server.lua"
 files {
     "init.lua",
     "imports.lua",
+    "require.lua",
     "src/resource/startup-shared.lua",
     "src/imports/**/client.lua",
     "src/imports/**/shared.lua",

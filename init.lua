@@ -5,7 +5,7 @@ local context = IsDuplicityVersion() and "server" or "client"
 
 ---@diagnostic disable-next-line: undefined-global
 if (not package or not runtime) then
-    load(LoadResourceFile("require", "init.lua"), "@@require")()
+    load(LoadResourceFile(lib_resource, "require.lua"), ("@@%s/require.lua"):format(lib_resource))()
 end
 
 -- preload loader

@@ -5,7 +5,6 @@ censorlib is a Lua library that provides functions, classes, utilities and more.
 ## Requirements
 
 - Lua 5.4 in your manifest
-- [cfxlua-require](https://github.com/overextended/cfxlua-require), installed as a resource named `require`
 - The resource folder must be named `censorlib`
 
 ## Installation
@@ -16,10 +15,9 @@ To use `censorlib` load imports file into your resource in your manifest file.
 shared_script "@censorlib/imports.lua"
 ```
 
-Start the resources in this order:
+Start it before the resources that use it:
 
 ```cfg
-ensure require
 ensure censorlib
 ```
 
@@ -37,6 +35,7 @@ If a resource also uses an ox_lib version that does not depend on `require` (for
 
 - [CensorLib](https://github.com/CENSOR37/FiveM-CensorLib) by [CENSOR37](https://github.com/CENSOR37), MIT License. See [LICENSE](LICENSE).
 - Some modules are adapted from [ox_lib](https://github.com/overextended/ox_lib) (LGPL-3.0), as noted in their file headers. Of these, `src/imports/colshape/_common/shared.lua` was modified for RedM in December 2026 (text, markers and screen position natives).
+- `require.lua` is an unmodified copy of `init.lua` from [cfxlua-require](https://github.com/overextended/cfxlua-require) by Linden, MPL-2.0.
 
 Please report RedM issues here, not to the original author.
 
